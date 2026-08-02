@@ -731,7 +731,7 @@
       (data || []).forEach(row=>{
         catalog[row.section].push({
           id: row.id, title: row.title, year: row.year, note: row.note,
-          tag: row.tag, img: row.img, desc: row.description, video_url: row.video_url || ''
+          tag: row.tag, img: row.img, desc: row.description, url: row.videoUrl || ''
         });
       });
     }catch(err){
@@ -743,7 +743,7 @@
   function renderRow(containerId, items){
     const el = document.getElementById(containerId);
     el.innerHTML = items.map(m => `
-      <div class="card" data-reveal data-title="${escapeAttr(m.title)}" data-desc="${escapeAttr(m.desc || '')}" data-video="${escapeAttr(m.video_url || '')}" data-poster="${escapeAttr(m.img || '')}" onclick="openPlayerFromCard(this)">
+      <div class="card" data-reveal data-title="${escapeAttr(m.title)}" data-desc="${escapeAttr(m.desc || '')}" data-video="${escapeAttr(m.url || '')}" data-poster="${escapeAttr(m.img || '')}" onclick="openPlayerFromCard(this)">
         <img class="card-poster" src="${m.img}" alt="${m.title}" loading="lazy">
         <div class="card-body">
           <div class="card-title">${m.title}</div>
@@ -796,7 +796,7 @@
       section: section,
       img: document.getElementById('f-img').value.trim(),
       description: document.getElementById('f-desc').value.trim(),
-      video_url: document.getElementById('f-video').value.trim()
+      url: document.getElementById('f-video').value.trim()
     };
     if(!payload.title || !payload.img) return;
     try{
